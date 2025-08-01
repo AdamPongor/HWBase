@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.HWBase" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/hwBlue</item>
+
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/th_logo_splash</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/hwYellow</item>
+    </style>
+</resources>
