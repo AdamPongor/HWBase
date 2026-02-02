@@ -1,12 +1,14 @@
 package gtr.adam.hwbase.domain.usecases
 
-import gtr.adam.hwbase.data.datasource.HWRepository
-
 class HWUseCases (
-    val repository: HWRepository,
-    val loadListUseCase: LoadListUseCase,
-    val saveCarUseCase: SaveCarUseCase,
-    val loadCarUseCase: LoadCarUseCase,
-    val deleteCarUseCase: DeleteCarUseCase,
-    val searchHelpersUseCase: GetSearchHelpersUseCase
+    val loadList: LoadListUseCase,
+    val saveCar: SaveCarUseCase,
+    val loadCar: LoadCarUseCase,
+    val deleteCar: DeleteCarUseCase,
+    val searchHelpers: GetSearchHelpersUseCase,
+
+    val loadAllTags: LoadAllTagsUseCase,
+    val loadTagsForCar: LoadTagsForCarUseCase,
+    val addTagToCar: AddTagToCarUseCase,
+    val setTagCompleted: SetTagCompletedUseCase
 )

@@ -6,12 +6,16 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import gtr.adam.hwbase.data.datasource.HWRepository
+import gtr.adam.hwbase.domain.usecases.AddTagToCarUseCase
 import gtr.adam.hwbase.domain.usecases.DeleteCarUseCase
 import gtr.adam.hwbase.domain.usecases.GetSearchHelpersUseCase
 import gtr.adam.hwbase.domain.usecases.HWUseCases
+import gtr.adam.hwbase.domain.usecases.LoadAllTagsUseCase
 import gtr.adam.hwbase.domain.usecases.LoadCarUseCase
 import gtr.adam.hwbase.domain.usecases.LoadListUseCase
+import gtr.adam.hwbase.domain.usecases.LoadTagsForCarUseCase
 import gtr.adam.hwbase.domain.usecases.SaveCarUseCase
+import gtr.adam.hwbase.domain.usecases.SetTagCompletedUseCase
 import javax.inject.Singleton
 
 @Module
@@ -21,19 +25,25 @@ object HWUseCaseModule {
     @Singleton
     @Provides
     fun provideHWUseCases(
-        repository: HWRepository,
         loadListUseCase: LoadListUseCase,
         saveCarUseCase: SaveCarUseCase,
         loadCarUseCase: LoadCarUseCase,
         deleteCarUseCase: DeleteCarUseCase,
-        searchHelpersUseCase: GetSearchHelpersUseCase
+        searchHelpersUseCase: GetSearchHelpersUseCase,
+        loadAllTagsUseCase: LoadAllTagsUseCase,
+        loadTagsForCarUseCase: LoadTagsForCarUseCase,
+        addTagToCarUseCase: AddTagToCarUseCase,
+        setTagCompletedUseCase: SetTagCompletedUseCase
     ): HWUseCases = HWUseCases(
-        repository = repository,
-        loadListUseCase = loadListUseCase,
-        saveCarUseCase = saveCarUseCase,
-        loadCarUseCase = loadCarUseCase,
-        deleteCarUseCase = deleteCarUseCase,
-        searchHelpersUseCase = searchHelpersUseCase
+        loadList = loadListUseCase,
+        saveCar = saveCarUseCase,
+        loadCar = loadCarUseCase,
+        deleteCar = deleteCarUseCase,
+        searchHelpers = searchHelpersUseCase,
+        loadAllTags = loadAllTagsUseCase,
+        loadTagsForCar = loadTagsForCarUseCase,
+        addTagToCar = addTagToCarUseCase,
+        setTagCompleted = setTagCompletedUseCase
     )
 
     @Singleton

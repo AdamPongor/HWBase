@@ -6,13 +6,22 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
-import gtr.adam.hwbase.data.dao.HWDao
+import gtr.adam.hwbase.data.dao.HWCarDao
+import gtr.adam.hwbase.data.dao.HWCarTagDao
+import gtr.adam.hwbase.data.dao.HWTagDao
+import gtr.adam.hwbase.data.entity.HWCarTagCrossRef
 import gtr.adam.hwbase.data.entity.HWEntity
+import gtr.adam.hwbase.data.entity.HWTagEntity
 
-@Database(entities = [HWEntity::class], version = 5)
+@Database(entities = [
+    HWEntity::class,
+    HWTagEntity::class,
+    HWCarTagCrossRef::class
+                     ], version = 6)
 abstract class HWDatabase(): RoomDatabase() {
-    abstract fun hwDao(): HWDao
-
+    abstract fun hwDao(): HWCarDao
+    abstract fun tagDao(): HWTagDao
+    abstract fun carTagDao(): HWCarTagDao
     companion object {
         @Volatile
         private var INSTANCE: HWDatabase? = null

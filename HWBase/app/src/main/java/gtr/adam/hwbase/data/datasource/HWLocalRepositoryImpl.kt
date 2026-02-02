@@ -1,13 +1,19 @@
 package gtr.adam.hwbase.data.datasource
 
-import gtr.adam.hwbase.data.dao.HWDao
+import gtr.adam.hwbase.data.dao.HWCarDao
+import gtr.adam.hwbase.data.dao.HWCarTagDao
+import gtr.adam.hwbase.data.dao.HWTagDao
+import gtr.adam.hwbase.data.entity.HWCarTagCrossRef
 import gtr.adam.hwbase.data.entity.HWEntity
+import gtr.adam.hwbase.data.entity.HWTagEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import javax.inject.Inject
 
 class HWLocalRepositoryImpl@Inject constructor(
-    private val HWdao: HWDao
+    private val HWdao: HWCarDao,
+    private val tagDao: HWTagDao,
+    private val carTagDao: HWCarTagDao
 ): HWRepository {
     override suspend fun getCars(owned: Boolean): Flow<List<HWEntity>> {
         return HWdao.getAll(owned)
@@ -37,4 +43,25 @@ class HWLocalRepositoryImpl@Inject constructor(
         return HWdao.delete(car)
     }
 
+    // --- Tags ---
+    override fun getAllTags() =
+        tagDao.getAllTags()
+
+    override suspend fun addTag(name: String): Long =
+        tagDao.insert(HWTagEntity(name = name))
+
+    // --- Car <-> Tag ---
+    override fun getTagsForCar(carId: Long) =
+        carTagDao.getTagsForCar(carId)
+
+    override suspend fun addTagToCar(carId: Long, tagId: Long) =
+        carTagDao.addTagToCar(
+            HWCarTagCrossRef(carId, tagId)
+        )
+
+    override suspend fun setTagCompleted(
+        carId: Long,
+        tagId: Long,
+        completed: Boolean
+    ) = carTagDao.setCompleted(carId, tagId, completed)
 }

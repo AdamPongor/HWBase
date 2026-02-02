@@ -2,8 +2,6 @@ package gtr.adam.hwbase.feature
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.util.EventLogTags
-import android.util.Log
 import androidx.camera.core.ImageProxy
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
@@ -78,7 +76,7 @@ class HWViewModel  @Inject constructor(
             }
             is HWEvent.LoadSelectedCar -> {
                 viewModelScope.launch {
-                    val car = useCases.loadCarUseCase(event.id)
+                    val car = useCases.loadCar(event.id)
                     _state.update {
                         it.copy(
                             hwData = it.hwData.copy(
@@ -109,12 +107,12 @@ class HWViewModel  @Inject constructor(
             is HWEvent.SaveSelectedCar -> {
                 viewModelScope.launch {
                     //val car = useCases.loadCarUseCase(event.id)
-                    useCases.saveCarUseCase(state.value.hwData.selectedCar, state.value.hwData.owned)
+                    useCases.saveCar(state.value.hwData.selectedCar, state.value.hwData.owned)
                 }
             }
             is HWEvent.DeleteCar -> {
                 viewModelScope.launch {
-                    useCases.deleteCarUseCase(event.car)
+                    useCases.deleteCar(event.car)
                 }
             }
             is HWEvent.ShowColorSelector -> {
@@ -155,7 +153,7 @@ class HWViewModel  @Inject constructor(
                     return
                 } else {
                     viewModelScope.launch {
-                        val savedPath = useCases.loadCarUseCase(_state.value.hwData.selectedCar.id!!).path
+                        val savedPath = useCases.loadCar(_state.value.hwData.selectedCar.id!!).path
                         if (savedPath != event.path) {
                             deleteImageFile(event.path)
                         }
@@ -173,7 +171,7 @@ class HWViewModel  @Inject constructor(
             }
             is HWEvent.Collect -> {
                 viewModelScope.launch {
-                    val car = useCases.loadCarUseCase(event.id)
+                    val car = useCases.loadCar(event.id)
                     _state.update {
                         it.copy(
                             hwData = it.hwData.copy(
@@ -181,7 +179,7 @@ class HWViewModel  @Inject constructor(
                             )
                         )
                     }
-                    useCases.saveCarUseCase(state.value.hwData.selectedCar, true)
+                    useCases.saveCar(state.value.hwData.selectedCar, true)
                 }
             }
             is HWEvent.ExpandItem -> {
@@ -198,7 +196,7 @@ class HWViewModel  @Inject constructor(
     }
     private fun loadList(query: String){
         viewModelScope.launch {
-            useCases.loadListUseCase(query, state.value.hwData.owned).collect { cars ->
+            useCases.loadList(query, state.value.hwData.owned).collect { cars ->
                 _state.update {
                     it.copy(hwData = it.hwData.copy(
                         hwCars = cars

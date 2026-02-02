@@ -6,7 +6,9 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import gtr.adam.hwbase.data.dao.HWDao
+import gtr.adam.hwbase.data.dao.HWCarDao
+import gtr.adam.hwbase.data.dao.HWCarTagDao
+import gtr.adam.hwbase.data.dao.HWTagDao
 import gtr.adam.hwbase.data.database.HWDatabase
 import gtr.adam.hwbase.data.datasource.HWLocalRepositoryImpl
 import gtr.adam.hwbase.data.datasource.HWRepository
@@ -17,7 +19,7 @@ import javax.inject.Singleton
 object RepositoryModule {
     @Provides
     @Singleton
-    fun provideHWDao(dataBase: HWDatabase): HWDao {
+    fun provideHWDao(dataBase: HWDatabase): HWCarDao {
         return dataBase.hwDao()
     }
 
@@ -32,8 +34,10 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideHWRepository(
-        dao: HWDao
+        carDao: HWCarDao,
+        tagDao: HWTagDao,
+        carTagDao: HWCarTagDao
     ): HWRepository {
-        return HWLocalRepositoryImpl(dao)
+        return HWLocalRepositoryImpl(carDao, tagDao, carTagDao)
     }
 }
