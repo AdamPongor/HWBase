@@ -29,7 +29,7 @@ abstract class HWDatabase(): RoomDatabase() {
         fun getDatabase(context: Context): HWDatabase  {
             return INSTANCE ?: synchronized(this) {
                 Room.databaseBuilder(context, HWDatabase::class.java, "hw_database")
-                    .addMigrations(MIGRATION_1_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                     .build()
                     .also { INSTANCE = it }
             }
@@ -54,5 +54,43 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
 val MIGRATION_4_5 = object : Migration(4, 5) {
     override fun migrate(database: SupportSQLiteDatabase) {
         database.execSQL("ALTER TABLE hw_car ADD COLUMN imagepath TEXT")
+    }
+}
+
+val MIGRATION_5_6 = object : Migration(5, 6) {
+    override fun migrate(database: SupportSQLiteDatabase) {
+
+        database.execSQL("""
+            CREATE TABLE IF NOT EXISTS hw_tag (
+                tagId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                name TEXT NOT NULL
+            )
+        """)
+
+        database.execSQL("""
+            CREATE UNIQUE INDEX IF NOT EXISTS index_hw_tag_name
+            ON hw_tag(name)
+        """)
+
+        database.execSQL("""
+            CREATE TABLE IF NOT EXISTS hw_car_tag (
+                carId INTEGER NOT NULL,
+                tagId INTEGER NOT NULL,
+                isCompleted INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (carId, tagId),
+                FOREIGN KEY(carId) REFERENCES hw_car(id) ON DELETE CASCADE,
+                FOREIGN KEY(tagId) REFERENCES hw_tag(tagId) ON DELETE CASCADE
+            )
+        """)
+
+        database.execSQL("""
+            CREATE INDEX IF NOT EXISTS index_hw_car_tag_carId
+            ON hw_car_tag(carId)
+        """)
+
+        database.execSQL("""
+            CREATE INDEX IF NOT EXISTS index_hw_car_tag_tagId
+            ON hw_car_tag(tagId)
+        """)
     }
 }

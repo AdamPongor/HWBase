@@ -12,7 +12,11 @@ data class HWCarWithTags(
     @Relation(
         parentColumn = "id",
         entityColumn = "tagId",
-        associateBy = Junction(HWCarTagCrossRef::class)
+        associateBy = Junction(
+            value = HWCarTagCrossRef::class,
+            parentColumn = "carId",
+            entityColumn = "tagId"
+        )
     )
     val tags: List<HWTagEntity>
 )

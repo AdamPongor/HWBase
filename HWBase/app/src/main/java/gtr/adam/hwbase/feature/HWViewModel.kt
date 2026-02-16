@@ -16,6 +16,7 @@ import gtr.adam.hwbase.ui.util.deleteImageFile
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -77,10 +78,14 @@ class HWViewModel  @Inject constructor(
             is HWEvent.LoadSelectedCar -> {
                 viewModelScope.launch {
                     val car = useCases.loadCar(event.id)
+                    val tags = useCases.loadAllTags().first()
+                    val carTags = useCases.loadTagsForCar(event.id).first()
                     _state.update {
                         it.copy(
                             hwData = it.hwData.copy(
-                                selectedCar = car
+                                selectedCar = car,
+                                allCarTags = tags,
+                                selectedCarTags = carTags
                             )
                         )
                     }
@@ -191,6 +196,25 @@ class HWViewModel  @Inject constructor(
                     )
                 }
             }
+            is HWEvent.AddNewTag -> {
+                viewModelScope.launch {
+                    useCases.createTag(event.name)
+                }
+            }
+            is HWEvent.AddTagToCar -> {
+                if (state.value.hwData.selectedCar.id != null) {
+                    viewModelScope.launch {
+                        useCases.addTagToCar(carId = state.value.hwData.selectedCar.id!!, tagId = event.tagId)
+                    }
+                }
+            }
+            is HWEvent.SetTagCompletion -> {
+                if (state.value.hwData.selectedCar.id != null) {
+                    viewModelScope.launch {
+                        useCases.setTagCompleted(carId = state.value.hwData.selectedCar.id!!, tagId = event.tagId, completed = true)
+                    }
+                }
+            }
             else -> {}
         }
     }
@@ -236,4 +260,7 @@ sealed class HWEvent {
     data class ShowCamera(val show: Boolean): HWEvent()
     data class Collect(val id: Long): HWEvent()
     data class ExpandItem(val id: Int?): HWEvent()
+    data class AddNewTag(val name: String): HWEvent()
+    data class AddTagToCar(val tagId: Long): HWEvent()
+    data class SetTagCompletion(val tagId: Long): HWEvent()
 }

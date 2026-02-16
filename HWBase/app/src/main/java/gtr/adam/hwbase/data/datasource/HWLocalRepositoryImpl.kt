@@ -39,6 +39,10 @@ class HWLocalRepositoryImpl@Inject constructor(
         return HWdao.insertOrUpdate(car)
     }
 
+    override suspend fun updateCar(car: HWEntity) {
+        HWdao.update(car)
+    }
+
     override suspend fun deleteCar(car: HWEntity) {
         return HWdao.delete(car)
     }

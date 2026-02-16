@@ -17,7 +17,12 @@ class SaveCarUseCase (
     private val repository: HWRepository
 ){
     suspend operator fun invoke(car: HWModelUI, owned: Boolean) {
-        val id = repository.saveCar(car.asHWEntity(owned))
+        val id = if (car.id == null){
+             repository.saveCar(car.asHWEntity(owned))
+        } else {
+            repository.updateCar(car.asHWEntity(owned))
+            car.id
+        }
 
         Log.d("xd", car.path.toString() + "  " + tempImgDir + "  " + id)
         val tempPath = File(context.filesDir, tempImgDir).absolutePath
@@ -27,13 +32,12 @@ class SaveCarUseCase (
                 val newImgFile = File(context.filesDir, getImgDir(id))
                 File(car.path).renameTo(newImgFile)
                 val newCar = car.copy(id = id, path = newImgFile.absolutePath)
-                repository.saveCar(newCar.asHWEntity(owned))
+                repository.updateCar(newCar.asHWEntity(owned))
             }
             null -> {
                 val oldImgFile = File(context.filesDir, getImgDir(id))
                 oldImgFile.delete()
             }
         }
-
     }
 }

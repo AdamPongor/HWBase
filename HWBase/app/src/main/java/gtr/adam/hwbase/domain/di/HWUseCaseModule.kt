@@ -7,6 +7,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import gtr.adam.hwbase.data.datasource.HWRepository
 import gtr.adam.hwbase.domain.usecases.AddTagToCarUseCase
+import gtr.adam.hwbase.domain.usecases.CreateTagUseCase
 import gtr.adam.hwbase.domain.usecases.DeleteCarUseCase
 import gtr.adam.hwbase.domain.usecases.GetSearchHelpersUseCase
 import gtr.adam.hwbase.domain.usecases.HWUseCases
@@ -31,6 +32,7 @@ object HWUseCaseModule {
         deleteCarUseCase: DeleteCarUseCase,
         searchHelpersUseCase: GetSearchHelpersUseCase,
         loadAllTagsUseCase: LoadAllTagsUseCase,
+        createTagUseCase: CreateTagUseCase,
         loadTagsForCarUseCase: LoadTagsForCarUseCase,
         addTagToCarUseCase: AddTagToCarUseCase,
         setTagCompletedUseCase: SetTagCompletedUseCase
@@ -41,6 +43,7 @@ object HWUseCaseModule {
         deleteCar = deleteCarUseCase,
         searchHelpers = searchHelpersUseCase,
         loadAllTags = loadAllTagsUseCase,
+        createTag = createTagUseCase,
         loadTagsForCar = loadTagsForCarUseCase,
         addTagToCar = addTagToCarUseCase,
         setTagCompleted = setTagCompletedUseCase
@@ -85,6 +88,46 @@ object HWUseCaseModule {
     fun provideSearchHelperUseCase(
         repository: HWRepository
     ): GetSearchHelpersUseCase = GetSearchHelpersUseCase(
+        repository = repository
+    )
+
+    @Singleton
+    @Provides
+    fun provideLoadAllTagsUseCase(
+        repository: HWRepository
+    ): LoadAllTagsUseCase = LoadAllTagsUseCase(
+        repository = repository
+    )
+
+    @Singleton
+    @Provides
+    fun provideCreateTagUseCase(
+        repository: HWRepository
+    ): CreateTagUseCase = CreateTagUseCase(
+        repository = repository
+    )
+
+    @Singleton
+    @Provides
+    fun provideLoadTagsForCarUseCase(
+        repository: HWRepository
+    ): LoadTagsForCarUseCase = LoadTagsForCarUseCase(
+        repository = repository
+    )
+
+    @Singleton
+    @Provides
+    fun provideAddTagToCarUseCase(
+        repository: HWRepository
+    ): AddTagToCarUseCase = AddTagToCarUseCase(
+        repository = repository
+    )
+
+    @Singleton
+    @Provides
+    fun provideSetTagCompletedUseCase(
+        repository: HWRepository
+    ): SetTagCompletedUseCase = SetTagCompletedUseCase(
         repository = repository
     )
 }

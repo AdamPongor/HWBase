@@ -8,6 +8,7 @@ class HWUseCases (
     val searchHelpers: GetSearchHelpersUseCase,
 
     val loadAllTags: LoadAllTagsUseCase,
+    val createTag: CreateTagUseCase,
     val loadTagsForCar: LoadTagsForCarUseCase,
     val addTagToCar: AddTagToCarUseCase,
     val setTagCompleted: SetTagCompletedUseCase

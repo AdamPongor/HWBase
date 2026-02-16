@@ -25,6 +25,18 @@ object RepositoryModule {
 
     @Provides
     @Singleton
+    fun provideHWTagDao(dataBase: HWDatabase): HWTagDao {
+        return dataBase.tagDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideHWCarTagDao(dataBase: HWDatabase): HWCarTagDao {
+        return dataBase.carTagDao()
+    }
+
+    @Provides
+    @Singleton
     fun provideDatabase(
         @ApplicationContext context: Context
     ): HWDatabase {

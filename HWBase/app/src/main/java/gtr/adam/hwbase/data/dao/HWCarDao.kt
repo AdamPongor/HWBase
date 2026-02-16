@@ -45,7 +45,7 @@ interface HWCarDao {
     @Delete
     suspend fun delete(newsEntity: HWEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertOrUpdate(newsEntity: HWEntity): Long
 
     @Update

@@ -10,6 +10,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -17,16 +19,24 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Camera
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material3.Button
+import androidx.compose.material3.Divider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
@@ -46,6 +56,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import gtr.adam.hwbase.data.util.Condition
 import gtr.adam.hwbase.feature.HWEvent
 import gtr.adam.hwbase.feature.HWViewModel
@@ -55,7 +66,9 @@ import gtr.adam.hwbase.ui.common.ColorSelectDialog
 import gtr.adam.hwbase.ui.model.HWModelUI
 import gtr.adam.hwbase.ui.util.decodeAndFixOrientation
 import gtr.adam.hwbase.ui.util.existsImageFile
+import kotlin.random.Random
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun  HWDetailScreen(
     carId: Long?,
@@ -174,7 +187,7 @@ fun  HWDetailScreen(
                         .padding(top = 5.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    OutlinedButton(
+                    /*OutlinedButton(
                         modifier = Modifier.weight(2f),
                         shape = RoundedCornerShape(5.dp),
                         onClick = { viewModel.onEvent(HWEvent.ExpandConditionMenu(true))  }
@@ -211,7 +224,7 @@ fun  HWDetailScreen(
                                 )
                             }
                         }
-                    }
+                    }*/
 
                     Box(
                         modifier = Modifier
@@ -239,6 +252,75 @@ fun  HWDetailScreen(
 
                     )
                 )
+            }
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                ) {
+                    for (tag in state.hwData.selectedCarTags) {
+                        FilterChip(
+                            onClick = { viewModel.onEvent(HWEvent.SetTagCompletion(tag.tagId))},
+                            label = {
+                                Text(tag.name)
+                            },
+                            selected = tag.isCompleted,
+                            leadingIcon =
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.Close,
+                                        contentDescription = "Done icon",
+                                        modifier = Modifier.size(FilterChipDefaults.IconSize)
+                                    )
+                                },
+                        )
+                    }
+                }
+            }
+            item {
+                HorizontalDivider()
+            }
+            item {
+                FlowRow(
+                    modifier = Modifier.padding(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    for (tag in state.hwData.allCarTags) {
+                        FilterChip(
+                            onClick = { viewModel.onEvent(HWEvent.AddTagToCar(tag.tagId)) },
+                            label = {
+                                Text(tag.name)
+                            },
+                            selected = false,
+                            leadingIcon = if (false) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.Done,
+                                        contentDescription = "Done icon",
+                                        modifier = Modifier.size(FilterChipDefaults.IconSize)
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                        )
+                    }
+                    FilterChip(
+                        onClick = { viewModel.onEvent(HWEvent.AddNewTag("penis" + Random.nextInt()%100)) },
+                        label = {
+                            Text("New Mod")
+                        },
+                        selected = false,
+                        leadingIcon =
+                            {
+                                Icon(
+                                    imageVector = Icons.Filled.Add,
+                                    contentDescription = "Add icon",
+                                    modifier = Modifier.size(FilterChipDefaults.IconSize)
+                                )
+                            },
+                    )
+                }
             }
             item {
                 OutlinedTextField(

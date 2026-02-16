@@ -17,6 +17,8 @@ interface HWRepository {
 
     suspend fun saveCar(car: HWEntity): Long
 
+    suspend fun updateCar(car: HWEntity)
+
     suspend fun deleteCar(car: HWEntity)
 
     // TAGS
